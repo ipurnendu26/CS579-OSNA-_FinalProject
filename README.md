@@ -1,18 +1,47 @@
-OSNA Final Project — workspace placeholder files
+OSNA Final Project (CS 579) — Chicago Community Area Network Analysis
 
-Structure created/verified by the assistant:
+This repo builds a citywide similarity network of Chicago block groups, assigns Community Areas (CAs), and produces clustering, mapping, temporal change, and reporting outputs.
 
-- `code/` — contains six placeholder Python scripts for each project stage.
-- `data/` — existing folders detected: `ACS/` and `Decinnel/` (left unchanged).
-- `data/shapefiles/` — created for shapefile inputs (place your `.shp` and associated files here).
-- `data/crosswalks/` — created for crosswalk CSVs (e.g., `blockgroup_to_ca_crosswalk.csv`).
-- `output/` — created with `data_processed/`, `visualizations/`, and `analysis/reports/` subfolders.
+## Quick Start
+- Install Python 3.10+ and required packages (pandas, geopandas, numpy, matplotlib, seaborn, scikit-learn, networkx).
+- Place inputs:
+	- Decennial CSVs in `data/decennial/`
+	- ACS 2019 5-year tables in `data/ACS/`
+	- CA shapefile components in `data/shapefiles/chicago_community_areas.*`
+	- Blockgroup→CA crosswalk (or generate via script) in `data/crosswalks/blockgroup_to_ca_crosswalk.csv`
+- Run the full pipeline: `python main.py`
+	- Options: `--skip-crosswalk`, `--start-from N`, `--only N`
 
-Notes:
-- I did not rename or duplicate existing `ACS/` or `Decinnel/` directories. If you want them standardized to `acs/` and `decennial/`, tell me and I can rename or copy them.
-- Each `code/*.py` file is a minimal placeholder. I can populate them with real loading, processing, and plotting code if you want.
+## Pipeline (code/)
+0. `00_create_blockgroup_ca_crosswalk.py` — build blockgroup→CA crosswalk (uses decennial data heuristic or shapefile join if available).
+1. `01_load_and_prep_citywide_data.py` — load decennial + ACS, assign CAs, create blockgroup and CA-level aggregates.
+2. `02_network_analysis_citywide.py` — compute similarity matrix, build graph (threshold=0.82), centralities, community detection, readable exports.
+3. `03_geographic_mapping.py` — CA-level mapping visuals.
+4. `04_alternative_clustering.py` — hierarchical/MST clustering comparisons.
+5. `05_temporal_analysis.py` — 2010 vs 2020 change analysis.
+6. `06_generate_final_report.py` — aggregate results into a report.
+7. `main.py` — orchestrates all steps above.
 
-Next steps (pick one):
-- Fill in `code/01_load_and_prep_citywide_data.py` to read the existing CSVs in `data/ACS/` and `data/Decinnel/`.
-- Add shapefiles into `data/shapefiles/` and crosswalk CSV into `data/crosswalks/`.
-- Run a sample processing pipeline and save outputs into `output/`.
+## Data Layout
+- `data/ACS/` — ACS 2019 5-year CSVs (income, poverty, education, employment, race/ethnicity, housing).
+- `data/decennial/` — 2010/2020 decennial CSVs (P1, P2, SF1 P5).
+- `data/shapefiles/` — CA shapefile (`chicago_community_areas.shp` and sidecars).
+- `data/crosswalks/` — `blockgroup_to_ca_crosswalk.csv` (columns: `GEO_ID,CA_Number,CA_Name`).
+
+## Outputs
+- `output/data_processed/citywide/` — blockgroup and CA aggregates.
+- `output/data_processed/network/` — similarity matrices, graph exports (CSV/GraphML/GEXF), community assignments, centralities.
+- `output/visualizations/` — network and map PNGs.
+- `output/analysis/` — clustering comparisons, reports.
+
+## Notes
+- Large generated artifacts in `output/` are git-ignored; re-run the pipeline to regenerate.
+- Louvain communities require `python-louvain`; otherwise connected components are used.
+- Similarity threshold is fixed at 0.82 (per latest run).
+
+## Running individual steps
+- Any step: `python code/0X_script_name.py`
+- Full run with options: `python main.py --help`
+
+## Repo URL
+`https://github.com/ipurnendu26/CS579-OSNA-_FinalProject.git`

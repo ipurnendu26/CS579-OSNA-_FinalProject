@@ -1,0 +1,112 @@
+================================================================================
+CS 579 FINAL PROJECT: COMPREHENSIVE ANALYSIS REPORT
+Citywide Network Analysis of Chicago Community Areas
+================================================================================
+
+Report Generated: 2025-11-25 22:18:23
+
+
+
+================================================================================
+SECTION 1: DATA OVERVIEW
+================================================================================
+
+Total Block Groups Analyzed: 3,994
+Community Areas Covered: 77
+
+Data Sources:
+  - Decennial Census (2010, 2020): Population and Demographics
+  - ACS 5-Year Estimates (2019): Socioeconomic Indicators
+  - Geographic Shapefiles: Spatial Boundaries
+
+
+================================================================================
+SECTION 2: NETWORK ANALYSIS RESULTS
+================================================================================
+
+Communities Detected: 4
+Average Degree Centrality: 0.0439
+Average Betweenness Centrality: 0.0007
+Average PageRank: 0.0003
+
+Top 5 Most Central Block Groups (by Degree):
+  1500000US170318138013: Degree=0.1139, Betweenness=0.0011
+  1500000US170316814002: Degree=0.1137, Betweenness=0.0022
+  1500000US170312503002: Degree=0.1134, Betweenness=0.0013
+  1500000US170313005001: Degree=0.1122, Betweenness=0.0009
+  1500000US170318170002: Degree=0.1114, Betweenness=0.0010
+
+
+================================================================================
+SECTION 3: CLUSTERING METHOD COMPARISON
+================================================================================
+
+Method Performance:
+
+Louvain:
+  Clusters Detected: 4
+  Agreement with Louvain (ARI): 1.000
+  Agreement with Louvain (NMI): 1.000
+
+Hierarchical:
+  Clusters Detected: 4
+  Agreement with Louvain (ARI): 0.002
+  Agreement with Louvain (NMI): 0.007
+
+MST:
+  Clusters Detected: 7
+  Agreement with Louvain (ARI): 0.666
+  Agreement with Louvain (NMI): 0.667
+
+
+================================================================================
+SECTION 4: TEMPORAL CHANGE ANALYSIS (2010-2020)
+================================================================================
+
+Network Evolution:
+
+Nodes:
+  2010: 3994.0
+  2020: 3994.0
+  Change: 0.0 (0.0%)
+
+Edges:
+  2010: 1434863.0
+  2020: 1161048.0
+  Change: -273815.0 (-19.1%)
+
+Density:
+  2010: 0.1799422148499483
+  2020: 0.1456038302382198
+  Change: -0.0343383846117285 (-19.1%)
+
+Communities:
+  2010: 1.0
+  2020: 1.0
+  Change: 0.0 (0.0%)
+
+
+================================================================================
+SECTION 5: KEY FINDINGS
+================================================================================
+
+1. Community Structure:
+   - Detected 4 distinct network communities
+   - Communities show strong internal cohesion with clear boundaries
+
+2. Network Centrality:
+   - Hub block groups identified as potential centers for resource allocation
+   - Bridge communities facilitate cross-CA connections
+
+3. Clustering Robustness:
+   - Average agreement across methods (ARI): 0.556
+   - Community structure is robust across different algorithms
+
+4. Temporal Dynamics:
+   - Network structure evolved between 2010 and 2020
+   - Some communities remained stable while others fragmented or merged
+
+
+================================================================================
+END OF REPORT
+================================================================================

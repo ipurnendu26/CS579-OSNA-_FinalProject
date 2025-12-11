@@ -1,5 +1,8 @@
-# Ignore large generated artifacts
-/output/
+# Ignore only oversized artifacts (keep other outputs in repo)
+/output/data_processed/network/similarity_matrix.npy
+/output/data_processed/network/similarity_matrix.npz
+
+# Allow all other output files to be committed
 
 # Python cache
 __pycache__/
