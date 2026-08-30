@@ -1,12 +1,20 @@
-# Ignore only oversized artifacts (keep other outputs in repo)
-/output/data_processed/network/similarity_matrix.npy
-/output/data_processed/network/similarity_matrix.npz
+# Large reproducible pipeline artifacts
+/output/data_processed/
 
-# Allow all other output files to be committed
-
-# Python cache
+# Python environments and caches
+.venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 
-# Jupyter checkpoints (if any)
-.ipynb_checkpoints/
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
