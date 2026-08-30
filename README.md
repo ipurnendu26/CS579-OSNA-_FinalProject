@@ -45,3 +45,45 @@ This repo builds a citywide similarity network of Chicago block groups, assigns 
 
 ## Repo URL
 `https://github.com/ipurnendu26/CS579-OSNA-_FinalProject.git`
+
+
+## Portfolio relevance
+
+This project demonstrates an analytical workflow beyond a single notebook:
+
+- Multi-source census and geospatial data preparation
+- Reproducible command-line pipeline orchestration
+- Similarity-network construction and threshold analysis
+- Centrality and community-detection analysis
+- Alternative clustering comparisons
+- Geographic mapping and temporal change analysis
+- Automated reporting outputs
+
+## Environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # macOS/Linux
+# .venv\Scripts\Activate.ps1   # Windows PowerShell
+pip install -r requirements.txt
+python main.py
+```
+
+## Data provenance and reproducibility
+
+The analysis relies on public Census/ACS tables and Chicago geographic boundary data. Source URLs, table identifiers, geographic levels, years, and licenses should be recorded alongside each input before publishing results.
+
+Large network graphs, matrices, and processed tables are reproducible pipeline artifacts and are excluded from Git. Representative maps and charts remain available for portfolio review.
+
+## Analytical validation
+
+Network and clustering conclusions should be interpreted with sensitivity analysis across:
+
+- Similarity thresholds
+- Feature scaling and weighting
+- Missing-data handling
+- Community-detection randomness
+- Geographic aggregation
+- Census-year comparability
+
+A future release should include automated fixture tests, a compact sample dataset, and a metric summary comparing clustering stability and community agreement.
