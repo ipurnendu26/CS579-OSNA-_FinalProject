@@ -1,12 +1,18 @@
-# Ignore only oversized artifacts (keep other outputs in repo)
-/output/data_processed/network/similarity_matrix.npy
-/output/data_processed/network/similarity_matrix.npz
-
-# Allow all other output files to be committed
-
-# Python cache
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
 
-# Jupyter checkpoints (if any)
-.ipynb_checkpoints/
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+
+# Local configuration
+.env
+.env.*
+
+# Large regenerated artifacts
+data/intermediate/*similarity_matrix*.csv

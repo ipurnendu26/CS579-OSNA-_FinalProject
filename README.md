@@ -1,47 +1,73 @@
-OSNA Final Project (CS 579) — Chicago Community Area Network Analysis
+# Chicago Neighborhood Similarity Networks
 
-This repo builds a citywide similarity network of Chicago block groups, assigns Community Areas (CAs), and produces clustering, mapping, temporal change, and reporting outputs.
+A reproducible network-science study of demographic similarity across Chicago census block groups. The project converts Census/ACS attributes into similarity graphs, examines how those graphs changed between 2010 and 2020, and compares multiple community-detection methods.
 
-## Quick Start
-- Install Python 3.10+ and required packages (pandas, geopandas, numpy, matplotlib, seaborn, scikit-learn, networkx).
-- Place inputs:
-	- Decennial CSVs in `data/decennial/`
-	- ACS 2019 5-year tables in `data/ACS/`
-	- CA shapefile components in `data/shapefiles/chicago_community_areas.*`
-	- Blockgroup→CA crosswalk (or generate via script) in `data/crosswalks/blockgroup_to_ca_crosswalk.csv`
-- Run the full pipeline: `python main.py`
-	- Options: `--skip-crosswalk`, `--start-from N`, `--only N`
+## What this project demonstrates
 
-## Pipeline (code/)
-0. `00_create_blockgroup_ca_crosswalk.py` — build blockgroup→CA crosswalk (uses decennial data heuristic or shapefile join if available).
-1. `01_load_and_prep_citywide_data.py` — load decennial + ACS, assign CAs, create blockgroup and CA-level aggregates.
-2. `02_network_analysis_citywide.py` — compute similarity matrix, build graph (threshold=0.82), centralities, community detection, readable exports.
-3. `03_geographic_mapping.py` — CA-level mapping visuals.
-4. `04_alternative_clustering.py` — hierarchical/MST clustering comparisons.
-5. `05_temporal_analysis.py` — 2010 vs 2020 change analysis.
-6. `06_generate_final_report.py` — aggregate results into a report.
-7. `main.py` — orchestrates all steps above.
+- Geospatial data preparation with GeoPandas and Shapely
+- Similarity-network construction from demographic features
+- Graph analysis with NetworkX
+- Louvain, hierarchical, and minimum-spanning-tree community detection
+- Cross-year comparison and validation against Chicago community areas
+- Reproducible, script-based analysis with saved reports and figures
 
-## Data Layout
-- `data/ACS/` — ACS 2019 5-year CSVs (income, poverty, education, employment, race/ethnicity, housing).
-- `data/decennial/` — 2010/2020 decennial CSVs (P1, P2, SF1 P5).
-- `data/shapefiles/` — CA shapefile (`chicago_community_areas.shp` and sidecars).
-- `data/crosswalks/` — `blockgroup_to_ca_crosswalk.csv` (columns: `GEO_ID,CA_Number,CA_Name`).
+## Verified results from the committed analysis
 
-## Outputs
-- `output/data_processed/citywide/` — blockgroup and CA aggregates.
-- `output/data_processed/network/` — similarity matrices, graph exports (CSV/GraphML/GEXF), community assignments, centralities.
-- `output/visualizations/` — network and map PNGs.
-- `output/analysis/` — clustering comparisons, reports.
+| Measure | Result |
+|---|---:|
+| Census block groups | 3,994 |
+| Chicago community areas | 77 |
+| Louvain communities | 4 |
+| 2010 similarity edges | 1,434,863 |
+| 2020 similarity edges | 1,161,048 |
+| Edge-count change | -19.1% |
+| MST agreement with Louvain | ARI 0.666; NMI 0.667 |
+| Hierarchical agreement with Louvain | ARI 0.002; NMI 0.007 |
 
-## Notes
-- Large generated artifacts in `output/` are git-ignored; re-run the pipeline to regenerate.
-- Louvain communities require `python-louvain`; otherwise connected components are used.
-- Similarity threshold is fixed at 0.82 (per latest run).
+These are descriptive results for the checked-in data and the configured similarity threshold of 0.82. The large difference between the comparison methods is an important limitation: it shows that the inferred community structure is method-sensitive and should not be treated as a definitive map of Chicago neighborhoods.
 
-## Running individual steps
-- Any step: `python code/0X_script_name.py`
-- Full run with options: `python main.py --help`
+## Repository structure
 
-## Repo URL
-`https://github.com/ipurnendu26/CS579-OSNA-_FinalProject.git`
+```text
+data/       source, intermediate, and processed data
+scripts/    numbered stages of the analysis pipeline
+output/     generated figures, tables, and reports
+main.py     pipeline orchestrator
+```
+
+Run the complete workflow:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
+
+Use `python main.py --help` to see stage-selection and execution options.
+
+## Data provenance
+
+The analysis uses U.S. Census Bureau demographic data for 2010, American Community Survey data for 2020, and Chicago community-area boundaries. Source metadata committed alongside the datasets records the original filenames and preparation stages. See [DATA_SOURCES.md](DATA_SOURCES.md) before reusing or refreshing the data.
+
+## Method outline
+
+1. Clean and align demographic attributes across years.
+2. join block-group geometries with demographic features.
+3. Calculate pairwise demographic similarity.
+4. Create thresholded similarity networks.
+5. measure structural change between 2010 and 2020.
+6. Detect and compare communities.
+7. Export figures, validation tables, and narrative reports.
+
+## Limitations
+
+- Results depend on feature selection, normalization, missing-value treatment, and the 0.82 threshold.
+- Administrative community areas are only one possible reference partition.
+- Agreement scores compare partitions; they do not establish causal explanations or social boundaries.
+- Census and ACS estimates have different collection designs and uncertainty.
+- The checked-in outputs are a research snapshot, not a live monitoring system.
+
+## License
+
+Code is available under the [MIT License](LICENSE). Source datasets remain subject to their publishers' terms and attribution requirements.
